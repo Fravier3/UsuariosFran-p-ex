@@ -17,7 +17,7 @@ export function playbackRows(accounts,sessions){
     if(matches.length!==1)continue;
     const id=matches[0].id;
     const prefix={playing:'Viendo',paused:'En pausa',buffering:'Cargando'}[s.state]||'Sesión activa';
-    const label=prefix+' · '+String(s.title||'Título desconocido').replace(brokenLetters,m=>letters.get(m));
+    const label=prefix+' · '+String(s.title||'Título desconocido').replace(brokenLetters,m=>letters.get(m))+' ('+(s.route==='direct'?'Directo':s.route==='relay'?'Indirecto':'Ruta sin confirmar')+')';
     const labels=result.get(id)||[];
     labels.push(label);
     result.set(id,labels);

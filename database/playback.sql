@@ -14,7 +14,7 @@ begin
     return jsonb_build_object('status','unknown');
   end if;
   return jsonb_build_object('status','ok','at',report->>'at','sessions',
-    (select coalesce(jsonb_agg(jsonb_build_object('user',s->>'user','title',s->>'title','state',s->>'state')),'[]'::jsonb)
+    (select coalesce(jsonb_agg(jsonb_build_object('user',s->>'user','title',s->>'title','state',s->>'state','route',case when s->>'route' in ('direct','relay') then s->>'route' else 'unknown' end)),'[]'::jsonb)
      from jsonb_array_elements(report->'sessions') s));
 end $$;
 revoke all on function public.userplex_playback() from public,anon,authenticated;
