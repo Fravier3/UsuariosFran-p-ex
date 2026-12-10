@@ -32,3 +32,22 @@ button:focus-visible{outline:3px solid #1086a3;outline-offset:2px}
 .row-actions button{width:40px;height:40px}.page-heading #add{width:44px;height:44px}
 main{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 }
+
+@media(max-width:800px),(display-mode:standalone) and (pointer:coarse){
+  .topbar{
+    height:auto;min-height:0;box-sizing:border-box;
+    padding:calc(env(safe-area-inset-top,0px) + 30px) max(20px,env(safe-area-inset-right,0px)) 15px max(20px,env(safe-area-inset-left,0px));
+    background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none
+  }
+  .topbar .breadcrumb,.topbar-right #sync{color:#49596d}
+}
+@media(max-width:800px){
+  .page-heading #add:not([hidden]){
+    position:relative;display:inline-block;width:48px;height:48px;min-width:48px;
+    padding:0;border-radius:50%;font-size:0;line-height:0;
+    background:linear-gradient(145deg,#448ba0,#1e5269 68%,#163d51);
+    border:1px solid #39677a;
+    box-shadow:inset 0 1px 1px #ffffff80,0 3px 8px #193f5326
+  }
+  .page-heading #add .ux-icon{position:absolute;inset:0;margin:auto;width:23px;height:23px;stroke-width:2.2;color:#fff}
+}
