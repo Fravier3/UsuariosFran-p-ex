@@ -1,1 +1,1 @@
-{"name":"userplex","version":"2.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs"},"devDependencies":{"jsdom":"26.1.0"}}
+{"name":"userplex","version":"2.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs"},"devDependencies":{"jsdom":"26.1.0"},"dependencies":{"@dpawlikowski/liquid-glass":"^0.3.0","lucide-static":"^1.89.0"}}

@@ -9,3 +9,26 @@
 #assigned-picker{margin-bottom:9px}.editing-row select{margin:0 0 8px;font-size:12px;min-width:180px;padding:10px}.editing-row input[list=full-names]{margin:0}@media(max-width:800px){.editing-row select{font-size:16px}}
 .playback{display:block;white-space:pre-line;min-width:8rem;max-width:22rem;overflow-wrap:anywhere;font-size:.8rem;color:#596577}.playback.is-active{color:#14604e;font-weight:650;border-inline-start:3px solid #26a37b;padding-inline-start:.6rem}.account-card>.playback{margin-top:.65rem}
 #connection-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:16px}#connection-results article{padding:18px;background:white;border:1px solid var(--border);border-radius:16px}#connection-results small{display:block;margin-top:10px}#connection-results .online{color:#14604e}.mobile-nav button[data-view]{flex:1;min-width:0;padding-inline:2px}
+
+/* UserPlex controls and navigation */
+.ux-icon{width:20px;height:20px;display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;pointer-events:none}
+:root{--lg-radius:14px;--lg-opacity:.20;--lg-shadow:0 3px 9px #233e5612;--lg-blur:9px;--lg-edge-red:#fff9;--lg-edge-cyan:#80d8eb88}
+.primary.liquid-glass,.secondary.liquid-glass,.icon-button.liquid-glass{border-radius:14px;isolation:isolate;border:1px solid #afc7d3;min-height:40px;box-shadow:inset 0 1px 1px #fff9,0 4px 12px #193b5910}
+.primary.liquid-glass{--lg-tint:25 90 112;color:#fff;background:linear-gradient(145deg,#397b91,#12475e 70%);border-color:#21566f}
+.secondary.liquid-glass,.icon-button.liquid-glass{color:#26485c;background:linear-gradient(155deg,#fff,#e6f3f7 70%,#f6fbff)}
+button:focus-visible{outline:3px solid #1086a3;outline-offset:2px}
+.note-card,.account-card,.person,.setting,#connection-results article{border:1px solid #d6e3e9;border-radius:20px;background:linear-gradient(155deg,#fff 52%,#f4f9fb);box-shadow:0 6px 20px #233c5410}
+.note-icon{background:linear-gradient(150deg,#dbf4f4,#cbe3f3);color:#176079;border:1px solid #bdd8e1;border-radius:14px}
+.note-icon svg{width:24px;height:24px}
+.row-actions button{width:36px;height:36px;color:#455e73;border-radius:11px;background:#f7fafc}
+.row-actions .ux-icon,.copy-btn .ux-icon{width:16px;height:16px}
+.table-wrap{border-radius:18px;box-shadow:0 5px 20px #24394a0b}
+@media(max-width:800px){
+.mobile-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom,0px) + 6px);padding:5px;gap:1px;border:1px solid #c0d1db;border-radius:24px;background:linear-gradient(150deg,#ffffffed,#e5eff6ed);box-shadow:inset 0 1px 1px white,0 5px 22px #20395124;-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px)}
+.mobile-nav button[data-view]{min-height:51px;gap:4px;border-radius:18px;padding:5px 0;color:#475d70;justify-content:center}
+.mobile-nav button.active{color:#fff;background:linear-gradient(140deg,#306680,#143c51);box-shadow:inset 0 1px 1px #ffffff57,0 2px 5px #223f5122}
+.mobile-nav button span{font-size:clamp(9px,2.4vw,11px);font-weight:600;line-height:1.15;white-space:nowrap}
+.mobile-nav .ux-icon{width:22px;height:22px}.mobile-nav .active .ux-icon{stroke-width:2}
+.row-actions button{width:40px;height:40px}.page-heading #add{width:44px;height:44px}
+main{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
