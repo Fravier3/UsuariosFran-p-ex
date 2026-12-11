@@ -7,6 +7,12 @@ for(const letter of 'ÁÉÍÓÚÜÑáéíóúüñ¿¡«»‘’“”…–—')
   letters.set(Array.from(bytes,b=>b>=128 && b<160?windows1252[b-128]:String.fromCharCode(b)).join(''),letter);
 }
 const brokenLetters = new RegExp([...letters.keys()].join('|'),'gu');
+function playbackTitle(title){
+  const decoded=String(title||'').replace(brokenLetters,m=>letters.get(m));
+  const [name]=decoded.split(' / ',1);
+  const cleaned=name.replace(/\s*\/\s*(?:https?:\/\/)?(?:[\p{L}\p{N}-]+\.)+[\p{L}]{2,63}\.?(?:\/\S*)?\s*$/iu,'').trim();
+  return cleaned||'Título desconocido';
+}
 export function playbackRows(accounts,sessions){
   const result=new Map();
   for(const s of sessions){
@@ -17,7 +23,7 @@ export function playbackRows(accounts,sessions){
     if(matches.length!==1)continue;
     const id=matches[0].id;
     const prefix={playing:'Viendo',paused:'En pausa',buffering:'Cargando'}[s.state]||'Sesión activa';
-    const label=prefix+' · '+String(s.title||'Título desconocido').replace(brokenLetters,m=>letters.get(m))+' ('+(s.route==='direct'?'Directo':s.route==='relay'?'Indirecto':'Ruta sin confirmar')+')';
+    const label=prefix+' · '+playbackTitle(s.title)+' ('+(s.route==='direct'?'Directo':s.route==='relay'?'Indirecto':'Ruta sin confirmar')+')';
     const labels=result.get(id)||[];
     labels.push(label);
     result.set(id,labels);
