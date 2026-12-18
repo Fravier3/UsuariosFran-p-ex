@@ -7,7 +7,7 @@ for(const letter of 'ÁÉÍÓÚÜÑáéíóúüñ¿¡«»‘’“”…–—')
   letters.set(Array.from(bytes,b=>b>=128 && b<160?windows1252[b-128]:String.fromCharCode(b)).join(''),letter);
 }
 const brokenLetters = new RegExp([...letters.keys()].join('|'),'gu');
-function playbackTitle(title){
+export function playbackTitle(title){
   const decoded=String(title||'').replace(brokenLetters,m=>letters.get(m));
   const [name]=decoded.split(' / ',1);
   const cleaned=name.replace(/\s*\/\s*(?:https?:\/\/)?(?:[\p{L}\p{N}-]+\.)+[\p{L}]{2,63}\.?(?:\/\S*)?\s*$/iu,'').trim();
@@ -30,3 +30,4 @@ export function playbackRows(accounts,sessions){
   }
   return result;
 }
+
